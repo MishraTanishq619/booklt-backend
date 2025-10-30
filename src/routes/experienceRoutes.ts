@@ -10,7 +10,7 @@ router.get('/', async (req: Request, res: Response) => {
     try {
         // Fetch all experiences, selecting only necessary fields for the list view
         const experiences: IExperience[] = await Experience.find()
-            .select('name price duration image_url')
+            .select('name price duration image_url description location')
             // .lean(); // Use .lean() for faster reads
 
         res.status(200).json(experiences);

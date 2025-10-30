@@ -10,6 +10,7 @@ export interface IBooking extends Document {
   total_price: number;
   promo_code_used?: string;
   status: 'PENDING' | 'CONFIRMED' | 'CANCELLED';
+  confirmation_number: string;
 }
 
 const BookingSchema: Schema = new Schema({
@@ -29,10 +30,11 @@ const BookingSchema: Schema = new Schema({
     ref: 'Experience', 
     required: true 
   },
-  quantity: { type: Number, required: true, min: 1 },
-  total_price: { type: Number, required: true, min: 0 },
-  promo_code_used: { type: String, trim: true },
-  status: { type: String, enum: ['PENDING', 'CONFIRMED', 'CANCELLED'], default: 'CONFIRMED' },
+  quantity: { type: Number, required: true },
+  total_price: { type: Number, required: true },
+  promo_code_used: { type: String },
+  status: { type: String, required: true, enum: ['PENDING', 'CONFIRMED', 'CANCELLED'] },
+  confirmation_number: { type: String, required: true, unique: true },
 }, { timestamps: true });
 
 export default mongoose.model<IBooking>('Booking', BookingSchema);

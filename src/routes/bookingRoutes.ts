@@ -9,9 +9,6 @@ const router = Router();
 
 // --- POST /bookings - Accept booking details and store them
 router.post('/', async (req: Request, res: Response) => {
-    const session = await mongoose.startSession();
-    session.startTransaction();
-
     try {
         const {
             user_name,
@@ -26,25 +23,21 @@ router.post('/', async (req: Request, res: Response) => {
         // 1. Basic Validation (required fields)
         if (!user_name || !user_email || !slot_id || !experience_id || !quantity || !total_price) {
              // Ensure validation for required fields 
-            await session.abortTransaction();
             return res.status(400).json({ message: 'All required fields must be provided.' });
         }
         if (quantity < 1) {
-            await session.abortTransaction();
             return res.status(400).json({ message: 'Quantity must be at least 1.' });
         }
         
-        // 2. Fetch and Check Slot Availability (Transactional Update)
-        const slot: ISlot | null = await Slot.findById(slot_id).session(session);
+        // 2. Fetch and Check Slot Availability
+        const slot: ISlot | null = await Slot.findById(slot_id);
 
         if (!slot) {
-            await session.abortTransaction();
             return res.status(404).json({ message: 'Selected slot not found.' });
         }
 
         // Prevent double-booking for the same slot 
         if (slot.booked_count + quantity > slot.capacity) {
-            await session.abortTransaction();
             return res.status(409).json({ message: 'Selected slot does not have enough capacity remaining.', available: slot.capacity - slot.booked_count });
         }
 
@@ -58,6 +51,7 @@ router.post('/', async (req: Request, res: Response) => {
         }
 
         // 4. Create the Booking
+        const confirmation_number = new Date().getTime().toString(36).toUpperCase();
         const newBooking: IBooking = new Booking({
             user_name,
             user_email,
@@ -67,26 +61,25 @@ router.post('/', async (req: Request, res: Response) => {
             total_price,
             promo_code_used,
             status: 'CONFIRMED', // Immediately confirm the booking
+            confirmation_number,
         });
 
-        const savedBooking = await newBooking.save({ session }); // Store data in the database 
+        const savedBooking = await newBooking.save(); // Store data in the database 
 
         // 5. Update Slot Count
         slot.booked_count += quantity;
-        await slot.save({ session });
+        await slot.save();
 
-        // 6. Commit Transaction and Respond
-        await session.commitTransaction();
+        // 6. Respond
         res.status(201).json({
             message: 'Booking successfully confirmed!',
             booking_id: savedBooking._id,
-            confirmation_number: new Date().getTime().toString(36).toUpperCase(),
+            confirmation_number: savedBooking.confirmation_number,
             result: 'success' // Matches Result Page requirement [cite: 15]
         });
 
     } catch (error: any) {
-        await session.abortTransaction();
-        console.error('Booking failed, transaction aborted:', error);
+        console.error('Booking failed:', error);
 
         // Check for Mongoose validation errors
         if (error.name === 'ValidationError') {
@@ -94,8 +87,6 @@ router.post('/', async (req: Request, res: Response) => {
         }
 
         res.status(500).json({ message: 'Failed to process booking due to a server error.', result: 'failure' }); // Matches Result Page requirement [cite: 15]
-    } finally {
-        session.endSession();
     }
 });
 

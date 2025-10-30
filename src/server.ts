@@ -6,6 +6,7 @@ import connectDB from './db';
 import experienceRoutes from './routes/experienceRoutes';
 import bookingRoutes from './routes/bookingRoutes'; // <-- New
 import promoRoutes from './routes/promoRoutes';     // <-- New
+import slotRoutes from './routes/slotRoutes';
 
 // Load environment variables
 dotenv.config();
@@ -28,6 +29,7 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/experiences', experienceRoutes);
 app.use('/bookings', bookingRoutes); // Use the booking router
 app.use('/promo', promoRoutes);     // Use the promo router
+app.use('/slots', slotRoutes);
 
 // Start the server
 app.listen(PORT, () => {

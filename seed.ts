@@ -9,28 +9,79 @@ import Slot from './src/models/Slot';
 // Load environment variables
 dotenv.config();
 
-const experiencesData: Partial<IExperience>[] = [
+const experiencesData = [
     {
-        name: "Sunrise Hot Air Balloon Ride in Cappadocia",
-        description: "Experience the magic of a Cappadocia sunrise from above. Float over fairy chimneys and lunar landscapes.",
-        price: 150.00,
-        duration: "3 hours",
-        image_url: faker.image.url({ width: 800, height: 600 }),
+        "name": "Kayaking - Udupi",
+        "description": "Curated small-group experience. Certified guide. Safety first with gear included.",
+        "price": 999.00,
+        "duration": "3 hours",
+        "image_url": "https://images.unsplash.com/photo-1595931320730-c4589902db9a",
+        "location": "Udupi, Karnataka",
+        "about": "Precaution: Swimming skills are not mandatory, but water confidence is a must. Wear quick-drying clothes and carry sunscreen."
     },
     {
-        name: "Guided Kayak Tour of Ha Long Bay",
-        description: "Paddle through the limestone karsts of Vietnam's iconic bay. Discover hidden caves and pristine beaches.",
-        price: 85.50,
-        duration: "4 hours",
-        image_url: faker.image.url({ width: 800, height: 600 }),
+        "name": "Nandi Hills Sunrise",
+        "description": "Curated small-group experience. Witness the iconic sunrise from Bangalore's popular hilltop.",
+        "price": 899.00,
+        "duration": "4 hours",
+        "image_url": "https://plus.unsplash.com/premium_photo-1691868608265-9d5b7d3d936a",
+        "location": "Nandi Hills, Bangalore",
+        "about": "Precaution: Moderate difficulty hike. Please wear proper trekking shoes and carry a jacket as it gets very cold before dawn."
     },
     {
-        name: "Traditional Japanese Tea Ceremony",
-        description: "Learn the art and history of *Chadō* in a quiet, beautiful setting. Includes tasting premium Matcha.",
-        price: 45.00,
-        duration: "1.5 hours",
-        image_url: faker.image.url({ width: 800, height: 600 }),
+        "name": "Coorg Coffee Trail Walk",
+        "description": "Explore lush coffee estates on a guided trail. Learn about coffee processing from bean to cup.",
+        "price": 1299.00,
+        "duration": "2.5 hours",
+        "image_url": "https://images.unsplash.com/photo-1641243079795-7ac81a1c972e",
+        "location": "Coorg, Karnataka",
+        "about": "Precaution: Light physical activity. The trail may be muddy during monsoon. Wear comfortable walking shoes."
     },
+    {
+        "name": "Kayaking - River Expedition",
+        "description": "Curated small-group experience. Explore calm river waters. Certified guide and all gear provided.",
+        "price": 999.00,
+        "duration": "3 hours",
+        "image_url": "https://plus.unsplash.com/premium_photo-1664908405134-c3eb43824da4",
+        "location": "Udupi, Karnataka",
+        "about": "Precaution: All gear provided. Minimal arm strain expected. Suitable for beginners with basic fitness level."
+    },
+    {
+        "name": "Nandi Hills Sunrise Viewpoint",
+        "description": "Witness the spectacular dawn from the best viewpoint. Limited capacity experience.",
+        "price": 899.00,
+        "duration": "4 hours",
+        "image_url": "https://plus.unsplash.com/premium_photo-1730065017300-f5093caad1a3",
+        "location": "Nandi Hills, Bangalore",
+        "about": "Precaution: Book early; capacity is limited due to restricted entry times. Be prepared for early morning departure."
+    },
+    {
+        "name": "Boat Cruise - Sunderban Delta",
+        "description": "Guided boat cruise through the Sunderban delta. A chance to see wildlife. Safety first with gear included.",
+        "price": 999.00,
+        "duration": "5 hours",
+        "image_url": "https://images.unsplash.com/photo-1643264942781-3be860ed7cfc",
+        "location": "Sunderban, West Bengal",
+        "about": "Precaution: Long duration on water. Anti-nausea medication is recommended if you suffer from motion sickness. Bring binoculars!"
+    },
+    {
+        "name": "Bungee Jumping - Manali",
+        "description": "Adrenaline-fueled adventure jump experience. Certified gear. Safety first with highly trained instructors.",
+        "price": 999.00,
+        "duration": "1 hour",
+        "image_url": "https://images.unsplash.com/photo-1635842319008-0ce3216d056e",
+        "location": "Manali, Himachal Pradesh",
+        "about": "Precaution: High physical stress. Participants must be under 120kg and over 18 years old. Not suitable for those with heart or spinal conditions."
+    },
+    {
+        "name": "Coorg Coffee Trail Tasting",
+        "description": "A relaxing walk and full coffee tasting experience. Learn the art of high-quality coffee.",
+        "price": 1299.00,
+        "duration": "2.5 hours",
+        "image_url": "https://images.unsplash.com/photo-1640950824507-6d5a34cfb7ef",
+        "location": "Coorg, Karnataka",
+        "about": "Precaution: No pets allowed on the trail. Bring drinking water and wear layered clothing for changing weather."
+    }
 ];
 
 const connectDB = async () => {
