@@ -40,9 +40,9 @@ router.get('/:id', async (req: Request, res: Response) => {
 
         const availableSlots: ISlot[] = await Slot.find({
             experience_id: id,
-            date: { $gte: today, $lte: thirtyDaysFromNow },
+            // date: { $gte: today, $lte: thirtyDaysFromNow },
             // Filter out slots that are fully booked (booked_count < capacity)
-            $expr: { $lt: ['$booked_count', '$capacity'] }
+            // $expr: { $lt: ['$booked_count', '$capacity'] }
         })
         .select('date time capacity booked_count')
         .sort('date time')
